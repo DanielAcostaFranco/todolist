@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+/* --- General Styles --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #a1a1a1 100%); /* Nice gradient bg */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+
+/* Main card container */
+.app-container {
+    background: rgba(255, 255, 255, 0.95);
+    width: 400px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+header h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 25px;
+}
+
+/* --- Input Section --- */
+.input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+input {
+    flex-grow: 1;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input:focus { border-color: #764ba2; }
+
+#addBtn {
+    padding: 12px 18px;
+    background-color: #11aa30;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: background-color 0.3s;
+}
+
+#addBtn:hover { background-color: #5a3783; }
+
+/* --- Task List Styles --- */
+ul { list-style: none; padding: 0; }
+
+/* The individual task container */
+li {
+    background: #fff;
+    border-bottom: 1px solid #f0f0f0;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: fadeIn 0.3s ease; /* Smooth entry animation */
+}
+
+/* Animation definition */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.task-text { flex-grow: 1; margin-left: 10px; }
+
+/* Buttons related to tasks */
+.action-btn {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-left: 5px;
+    transition: transform 0.2s;
+}
+
+.action-btn:hover { transform: scale(1.1); }
+
+.check-btn { background-color: #4CAF50; color: white; } /* Green */
+.delete-btn { background-color: #f44336; color: white; } /* Red */
+
+/* --- Completed State --- */
+/* This class is added via Javascript when checked */
+.completed .task-text {
+    text-decoration: line-through;
+    color: #888;
+}
+.completed { background-color: #f9f9f9; }
+
+/* --- Footer Styles --- */
+footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.header-heart { color: #e91e63; /* Pink color for the heart */ }
